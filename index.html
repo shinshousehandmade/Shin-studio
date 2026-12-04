@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>plushin.vn — Handmade • Personalized • Made with Love</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Serif ấm áp, mềm mại) & Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FCFBF8',
+              100: '#F8F7F2',
+              200: '#EFECE3',
+              300: '#E2DDD0',
+            },
+            moss: {
+              50: '#EEF4ED',
+              100: '#DCE8DA',
+              500: '#52796F',
+              600: '#3D6147',
+              700: '#2D5A27',
+              800: '#21431D',
+              900: '#183115',
+            },
+            sage: {
+              100: '#E6ECE8',
+              200: '#CDD9D2',
+              500: '#52796F',
+              600: '#42635B',
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(45, 90, 39, 0.08)',
+            card: '0 4px 20px -2px rgba(45, 90, 39, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F2;
+      color: #243326;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ẩn thanh cuộn nhưng vẫn cuộn mượt cho dải ảnh thu nhỏ & bộ lọc */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hiệu ứng nổi nhẹ cho mascot / hero */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng mở modal mượt */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-3{bottom:-0.75rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-2{right:0.5rem}.top-0{top:0px}.left-2{left:0.5rem}.top-2{top:0.5rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.ml-auto{margin-left:auto}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-8{margin-top:2rem}.mt-0\.5{margin-top:0.125rem}.mt-2\.5{margin-top:0.625rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-10{height:2.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-64{height:16rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-72{max-height:18rem}.max-h-\[92vh\]{max-height:92vh}.w-10{width:2.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-3{--tw-translate-y:0.75rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[32px\]{border-radius:32px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-\[24px\]{border-radius:24px}.rounded-b-\[48px\]{border-bottom-right-radius:48px;border-bottom-left-radius:48px}.rounded-t-\[32px\]{border-top-left-radius:32px;border-top-right-radius:32px}.rounded-t-full{border-top-left-radius:9999px;border-top-right-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cream-200{--tw-border-opacity:1;border-color:rgb(239 236 227 / var(--tw-border-opacity, 1))}.border-cream-200\/80{border-color:rgb(239 236 227 / 0.8)}.border-cream-300{--tw-border-opacity:1;border-color:rgb(226 221 208 / var(--tw-border-opacity, 1))}.border-cream-300\/60{border-color:rgb(226 221 208 / 0.6)}.border-cream-300\/70{border-color:rgb(226 221 208 / 0.7)}.border-moss-100{--tw-border-opacity:1;border-color:rgb(220 232 218 / var(--tw-border-opacity, 1))}.border-moss-500\/20{border-color:rgb(82 121 111 / 0.2)}.border-moss-500\/30{border-color:rgb(82 121 111 / 0.3)}.border-moss-600{--tw-border-opacity:1;border-color:rgb(61 97 71 / var(--tw-border-opacity, 1))}.border-cream-200\/70{border-color:rgb(239 236 227 / 0.7)}.border-cream-200\/90{border-color:rgb(239 236 227 / 0.9)}.bg-cream-100{--tw-bg-opacity:1;background-color:rgb(248 247 242 / var(--tw-bg-opacity, 1))}.bg-cream-100\/80{background-color:rgb(248 247 242 / 0.8)}.bg-cream-100\/90{background-color:rgb(248 247 242 / 0.9)}.bg-cream-200{--tw-bg-opacity:1;background-color:rgb(239 236 227 / var(--tw-bg-opacity, 1))}.bg-cream-200\/55{background-color:rgb(239 236 227 / 0.55)}.bg-cream-200\/70{background-color:rgb(239 236 227 / 0.7)}.bg-cream-200\/80{background-color:rgb(239 236 227 / 0.8)}.bg-cream-50{--tw-bg-opacity:1;background-color:rgb(252 251 248 / var(--tw-bg-opacity, 1))}.bg-cream-50\/95{background-color:rgb(252 251 248 / 0.95)}.bg-moss-100{--tw-bg-opacity:1;background-color:rgb(220 232 218 / var(--tw-bg-opacity, 1))}.bg-moss-50{--tw-bg-opacity:1;background-color:rgb(238 244 237 / var(--tw-bg-opacity, 1))}.bg-moss-700{--tw-bg-opacity:1;background-color:rgb(45 90 39 / var(--tw-bg-opacity, 1))}.bg-moss-800{--tw-bg-opacity:1;background-color:rgb(33 67 29 / var(--tw-bg-opacity, 1))}.bg-moss-900\/50{background-color:rgb(24 49 21 / 0.5)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-sage-500{--tw-bg-opacity:1;background-color:rgb(82 121 111 / var(--tw-bg-opacity, 1))}.bg-cream-50\/90{background-color:rgb(252 251 248 / 0.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-moss-100{--tw-gradient-from:#DCE8DA var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 232 218 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-moss-900\/35{--tw-gradient-from:rgb(24 49 21 / 0.35) var(--tw-gradient-from-position);--tw-gradient-to:rgb(24 49 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-transparent{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cream-200{--tw-gradient-to:#EFECE3 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.object-center{object-position:center}.p-0{padding:0px}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-12{padding-bottom:3rem}.pb-16{padding-bottom:4rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-serif{font-family:Fraunces, Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-\[32px\]{font-size:32px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.18\]{line-height:1.18}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#243326\]{--tw-text-opacity:1;color:rgb(36 51 38 / var(--tw-text-opacity, 1))}.text-\[\#344637\]{--tw-text-opacity:1;color:rgb(52 70 55 / var(--tw-text-opacity, 1))}.text-\[\#364738\]{--tw-text-opacity:1;color:rgb(54 71 56 / var(--tw-text-opacity, 1))}.text-\[\#3D4F40\]{--tw-text-opacity:1;color:rgb(61 79 64 / var(--tw-text-opacity, 1))}.text-\[\#435646\]{--tw-text-opacity:1;color:rgb(67 86 70 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-cream-50{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.text-moss-600{--tw-text-opacity:1;color:rgb(61 97 71 / var(--tw-text-opacity, 1))}.text-moss-700{--tw-text-opacity:1;color:rgb(45 90 39 / var(--tw-text-opacity, 1))}.text-moss-800{--tw-text-opacity:1;color:rgb(33 67 29 / var(--tw-text-opacity, 1))}.text-moss-800\/85{color:rgb(33 67 29 / 0.85)}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-sage-500{--tw-text-opacity:1;color:rgb(82 121 111 / var(--tw-text-opacity, 1))}.text-sage-600{--tw-text-opacity:1;color:rgb(66 99 91 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-95{opacity:0.95}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-card{--tw-shadow:0 4px 20px -2px rgba(45, 90, 39, 0.06);--tw-shadow-colored:0 4px 20px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 10px 30px -10px rgba(45, 90, 39, 0.08);--tw-shadow-colored:0 10px 30px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-700{transition-duration:700ms}.duration-500{transition-duration:500ms}.selection\:bg-moss-100 *::selection{--tw-bg-opacity:1;background-color:rgb(220 232 218 / var(--tw-bg-opacity, 1))}.selection\:text-moss-800 *::selection{--tw-text-opacity:1;color:rgb(33 67 29 / var(--tw-text-opacity, 1))}.selection\:bg-moss-100::selection{--tw-bg-opacity:1;background-color:rgb(220 232 218 / var(--tw-bg-opacity, 1))}.selection\:text-moss-800::selection{--tw-text-opacity:1;color:rgb(33 67 29 / var(--tw-text-opacity, 1))}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-moss-100:hover{--tw-bg-opacity:1;background-color:rgb(220 232 218 / var(--tw-bg-opacity, 1))}.hover\:bg-moss-50:hover{--tw-bg-opacity:1;background-color:rgb(238 244 237 / var(--tw-bg-opacity, 1))}.hover\:bg-moss-800:hover{--tw-bg-opacity:1;background-color:rgb(33 67 29 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:bg-sage-600:hover{--tw-bg-opacity:1;background-color:rgb(66 99 91 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-moss-700:hover{--tw-text-opacity:1;color:rgb(45 90 39 / var(--tw-text-opacity, 1))}.hover\:text-moss-800:hover{--tw-text-opacity:1;color:rgb(33 67 29 / var(--tw-text-opacity, 1))}.hover\:text-moss-900:hover{--tw-text-opacity:1;color:rgb(24 49 21 / var(--tw-text-opacity, 1))}.hover\:text-red-700:hover{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.hover\:shadow-soft:hover{--tw-shadow:0 10px 30px -10px rgba(45, 90, 39, 0.08);--tw-shadow-colored:0 10px 30px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-moss-600:focus{--tw-border-opacity:1;border-color:rgb(61 97 71 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-moss-700{--tw-text-opacity:1;color:rgb(45 90 39 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:-right-3{right:-0.75rem}.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:mt-12{margin-top:3rem}.sm\:inline{display:inline}.sm\:h-80{height:20rem}.sm\:max-h-80{max-height:20rem}.sm\:w-80{width:20rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-center{justify-content:center}.sm\:gap-6{gap:1.5rem}.sm\:gap-8{gap:2rem}.sm\:rounded-\[32px\]{border-radius:32px}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:p-3\.5{padding:0.875rem}.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:pb-16{padding-bottom:4rem}.sm\:pt-12{padding-top:3rem}.sm\:text-center{text-align:center}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[28px\]{font-size:28px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:leading-\[1\.15\]{line-height:1.15}}</style></head>
+<body class="bg-cream-100 text-[#243326] antialiased selection:bg-moss-100 selection:text-moss-800">
+
+  <!-- ==================== HEADER TINH GỌN ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/90 backdrop-blur-md border-b border-cream-200/80">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2.5 flex flex-col items-center">
+      <!-- Logo & Tên thương hiệu -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <!-- SVG Mascot Lá mầm & Bé gấu nhỏ độc quyền cho plushin.vn -->
+        <div class="w-10 h-10 rounded-2xl bg-moss-50 border border-moss-100 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tai gấu -->
+            <circle cx="15" cy="17" r="5" fill="#E9E4D8" stroke="#2D5A27" stroke-width="2.2"></circle>
+            <circle cx="33" cy="17" r="5" fill="#E9E4D8" stroke="#2D5A27" stroke-width="2.2"></circle>
+            <!-- Đầu gấu -->
+            <rect x="11" y="15" width="26" height="23" rx="11.5" fill="#FCFBF8" stroke="#2D5A27" stroke-width="2.2"></rect>
+            <!-- Mầm lá xanh trên đầu -->
+            <path d="M24 15C24 11 27 7 32 8C32 12 29 15 24 15Z" fill="#52796F" stroke="#2D5A27" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M24 15C24 12 21 9 17 10C17 13 20 15 24 15Z" fill="#84A98C" stroke="#2D5A27" stroke-width="1.8" stroke-linejoin="round"></path>
+            <!-- Mắt & Mũi -->
+            <circle cx="19.5" cy="25.5" r="1.7" fill="#2D5A27"></circle>
+            <circle cx="28.5" cy="25.5" r="1.7" fill="#2D5A27"></circle>
+            <ellipse cx="24" cy="28.5" rx="2.2" ry="1.5" fill="#52796F"></ellipse>
+            <!-- Má hồng nhẹ -->
+            <circle cx="16.5" cy="28.5" r="2" fill="#D8A48F" fill-opacity="0.55"></circle>
+            <circle cx="31.5" cy="28.5" r="2" fill="#D8A48F" fill-opacity="0.55"></circle>
+          </svg>
+        </div>
+        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-moss-800">
+          plushin.vn
+        </span>
+      </a>
+
+      <!-- Menu điều hướng tinh gọn giống trang mẫu -->
+      <nav class="mt-2 flex items-center justify-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium text-moss-800/85">
+        <a href="#san-pham" class="hover:text-moss-700 transition-colors py-1">Sản phẩm</a>
+        <a href="#feedback" class="hover:text-moss-700 transition-colors py-1">Feedback</a>
+        <a href="#cach-dat-hang" class="hover:text-moss-700 transition-colors py-1">Cách đặt sản phẩm</a>
+        <button id="toggleAdminBtn" type="button" class="text-sage-600 hover:text-moss-700 inline-flex items-center gap-1 py-1 px-2 rounded-full bg-moss-50 border border-moss-100 text-[11px] sm:text-xs transition">
+          <span>⚙️</span> <span id="adminBadgeText">Đang quản lý</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="max-w-3xl mx-auto px-5 pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <div class="text-left sm:text-center max-w-xl mx-auto">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-sage-500 mb-3">
+        HANDMADE • PERSONALIZED • MADE WITH LOVE
+      </p>
+
+      <h1 class="font-serif text-[32px] leading-[1.18] sm:text-5xl sm:leading-[1.15] font-semibold text-moss-800 mb-5">
+        Thế giới nhỏ diệu kỳ,<br>mời cậu ghé chơi!
+      </h1>
+
+      <p class="text-[15px] sm:text-base leading-relaxed text-[#3D4F40] mb-7">
+        Mỗi bé gấu và món phụ kiện tại <strong class="font-semibold text-moss-700">plushin.vn</strong> đều được tụi mình khâu tay, thêu tỉ mỉ và tái chế chất liệu chọn lọc qua từng công đoạn. Một người bạn nhỏ mang theo bên mình hoặc món quà ấm áp gửi tặng người thương 🌿
+        <br class="hidden sm:inline">
+        Cậu cũng có thể đặt làm riêng theo ý thích hoặc từ chính hình ảnh bé thú cưng của mình, nhắn tin trực tiếp IG hoặc Zalo giúp tụi mình ha! ^^
+      </p>
+
+      <!-- Nút CTA chính -->
+      <div class="flex flex-wrap items-center sm:justify-center gap-3">
+        <a href="#san-pham" class="inline-flex items-center gap-2 bg-moss-700 hover:bg-moss-800 active:scale-[0.98] text-cream-50 font-medium text-sm sm:text-base px-6 py-3.5 rounded-full shadow-soft transition-all">
+          <span>Khám phá thế giới nhỏ</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+
+        <a href="#cach-dat-hang" class="inline-flex items-center gap-1.5 bg-cream-50 hover:bg-moss-50 text-moss-800 border border-cream-300 font-medium text-sm px-5 py-3.5 rounded-full transition-colors">
+          <span>Đặt thiết kế riêng</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Khung ảnh vòm tròn đặc trưng giống bố cục tham khảo -->
+    <div class="mt-10 sm:mt-12 flex justify-center">
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+        <!-- Vòng trang trí nền -->
+        <div class="absolute inset-0 rounded-t-full rounded-b-[48px] bg-gradient-to-b from-moss-100 to-cream-200 border-2 border-moss-500/20 shadow-soft overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn+Handmade'" alt="Góc xưởng thủ công xanh mát của plushin.vn" class="w-full h-full object-cover object-center opacity-95 hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-moss-900/35 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Huy hiệu Mascot nhỏ xinh đính góc dưới giống ảnh mẫu -->
+        <div class="animate-float absolute -bottom-3 right-2 sm:-right-3 bg-cream-50/95 backdrop-blur-xs border border-moss-100 px-3.5 py-2 rounded-2xl shadow-card flex items-center gap-2">
+          <span class="text-lg">🧸</span>
+          <div class="text-left">
+            <p class="text-[11px] font-semibold text-moss-800 leading-tight">100% Khâu tay &amp; Thêu tỉ mỉ</p>
+            <p class="text-[10px] text-sage-600">plushin.vn studio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BẢNG ĐIỀU KHIỂN CHỦ SHOP (ẨN MẶC ĐỊNH) ==================== -->
+  <section id="shopAdminPanel" class="max-w-4xl mx-auto px-4 mb-10">
+    <div class="bg-cream-50 border-2 border-moss-500/30 rounded-3xl p-5 sm:p-7 shadow-soft">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-cream-200">
+        <div>
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-moss-100 text-moss-800 mb-1">
+            Chế độ Chủ Shop
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-semibold text-moss-800">
+            Quản lý sản phẩm &amp; Xuất file GitHub Pages
+          </h2>
+        </div>
+        <button type="button" onclick="toggleAdminMode(false)" class="text-xs font-medium text-sage-600 hover:text-moss-800 px-3 py-1.5 rounded-full bg-cream-200/70">
+          Đóng bảng quản lý ✕
+        </button>
+      </div>
+
+      <!-- Cài đặt link Instagram & Zalo của shop -->
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cream-100 p-4 rounded-2xl border border-cream-200">
+        <div>
+          <label class="block text-xs font-semibold text-moss-800 mb-1">Link Instagram Shop (DM đặt hàng)</label>
+          <input id="shopIgInput" type="url" placeholder="https://instagram.com/plushin.vn" class="w-full text-sm px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 focus:outline-none focus:border-moss-600">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-moss-800 mb-1">Link Zalo Shop (VD: https://zalo.me/09xxxxxxxx)</label>
+          <input id="shopZaloInput" type="url" placeholder="https://zalo.me/0901234567" class="w-full text-sm px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-300 focus:outline-none focus:border-moss-600">
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+          <p class="text-xs text-sage-600">Cập nhật link liên hệ sẽ tự động áp dụng cho toàn bộ nút đặt hàng.</p>
+          <button type="button" onclick="saveSocialLinks()" class="px-4 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold transition">
+            Lưu liên kết IG &amp; Zalo
+          </button>
+        </div>
+      </div>
+
+      <!-- Form thêm / sửa sản phẩm -->
+      <form id="productForm" class="mt-5 space-y-4">
+        <input type="hidden" id="editProductId" value="">
+        <div class="flex items-center justify-between">
+          <h3 id="formTitle" class="font-serif text-lg font-semibold text-moss-800">+ Thêm sản phẩm thủ công mới</h3>
+          <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-xs text-amber-800 underline">Hủy chỉnh sửa</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-moss-800 mb-1">Tên sản phẩm *</label>
+            <input id="prodName" type="text" required="" placeholder="VD: Gấu bông thêu tay Chill guys" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-moss-800 mb-1">Danh mục *</label>
+            <select id="prodCategory" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600">
+              <option value="Gấu bông">Gấu bông</option>
+              <option value="Móc khóa">Móc khóa</option>
+              <option value="Mũ tái chế">Mũ tái chế</option>
+              <option value="Phụ kiện">Phụ kiện</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-moss-800 mb-1">Giá bán (VNĐ) *</label>
+            <input id="prodPrice" type="text" required="" placeholder="VD: 249.000 ₫" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-moss-800 mb-1">Tag nhân vật (Hashtag)</label>
+            <input id="prodTag" type="text" placeholder="VD: #ChillGuy #Oreo" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-moss-800 mb-1">Danh sách Link ảnh (mỗi link 1 dòng — ảnh đầu tiên là ảnh bìa) *</label>
+          <textarea id="prodImages" rows="3" required="" placeholder="https://images.unsplash.com/...
+https://images.unsplash.com/..." class="w-full text-xs font-mono px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-moss-800 mb-1">Câu chuyện &amp; mô tả chi tiết bé gấu / phụ kiện *</label>
+          <textarea id="prodStory" rows="4" required="" placeholder="Kể một câu chuyện dễ thương về tính cách, chất liệu và kích thước của bé..." class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 focus:outline-none focus:border-moss-600"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-moss-700 hover:bg-moss-800 text-cream-50 text-sm font-medium shadow-xs transition">
+            💾 Lưu sản phẩm vào gian hàng
+          </button>
+          <button type="button" onclick="exportFullHtmlForGithub()" class="px-5 py-2.5 rounded-full bg-cream-200 hover:bg-moss-100 text-moss-800 text-sm font-medium border border-moss-500/30 transition">
+            📋 Sao chép mã nguồn hoàn chỉnh (đăng GitHub Pages)
+          </button>
+          <button type="button" onclick="resetDefaultProducts()" class="text-xs text-sage-600 hover:text-red-700 underline ml-auto">
+            Khôi phục dữ liệu mẫu ban đầu
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== DANH MỤC & LƯỚI SẢN PHẨM ==================== -->
+  <main id="san-pham" class="max-w-4xl mx-auto px-4 pt-4 pb-16">
+    <div class="text-center mb-6">
+      <span class="inline-block px-3 py-1 rounded-full bg-moss-100 text-moss-800 text-xs font-medium mb-2">
+        Bộ sưu tập thủ công
+      </span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-moss-800">
+        Các bạn nhỏ nhà plushin
+      </h2>
+      <p class="text-xs sm:text-sm text-sage-600 mt-1">
+        Chạm vào từng bé để xem bộ sưu tập ảnh góc chụp &amp; câu chuyện riêng nha ✨
+      </p>
+    </div>
+
+    <!-- Thanh lọc danh mục cuộn ngang mượt trên di động -->
+    <div id="categoryFilterBar" class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+          <button type="button" onclick="filterByCategory('Tất cả')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-moss-700 text-cream-50 shadow-xs">
+            Tất cả
+          </button>
+        
+          <button type="button" onclick="filterByCategory('Gấu bông')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-50 text-moss-800 border border-cream-300 hover:bg-moss-50">
+            Gấu bông
+          </button>
+        
+          <button type="button" onclick="filterByCategory('Móc khóa')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-50 text-moss-800 border border-cream-300 hover:bg-moss-50">
+            Móc khóa
+          </button>
+        
+          <button type="button" onclick="filterByCategory('Mũ tái chế')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-50 text-moss-800 border border-cream-300 hover:bg-moss-50">
+            Mũ tái chế
+          </button>
+        
+          <button type="button" onclick="filterByCategory('Phụ kiện')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-50 text-moss-800 border border-cream-300 hover:bg-moss-50">
+            Phụ kiện
+          </button>
+        </div>
+
+    <!-- Lưới hiển thị sản phẩm (2 cột trên mobile, 3 cột trên tablet/desktop) -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-6">
+          <article onclick="openProductModal('chill-guys-bear')" class="group cursor-pointer bg-cream-50 rounded-[24px] p-2.5 sm:p-3.5 border border-cream-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Khung ảnh vuông bo tròn -->
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-cream-200 mb-3">
+              <img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&amp;fit=crop&amp;w=800&amp;q=80" onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'" alt="Gấu bông thêu tay Chill guys" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-cream-50/90 backdrop-blur-xs text-[10px] sm:text-[11px] font-medium text-moss-800 border border-cream-200">
+                Gấu bông
+              </span>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="px-1 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[15px] sm:text-lg font-semibold text-moss-800 leading-snug group-hover:text-moss-700 line-clamp-2">
+                  Gấu bông thêu tay Chill guys
+                </h3>
+                <p class="text-[11px] text-sage-600 mt-0.5">🧸 #ChillGuy</p>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-cream-200/70 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-moss-700">249.000 ₫</span>
+                <span class="text-[11px] font-medium text-sage-600 group-hover:translate-x-0.5 transition-transform">
+                  Xem bé →
+                </span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openProductModal('black-cat-keychain')" class="group cursor-pointer bg-cream-50 rounded-[24px] p-2.5 sm:p-3.5 border border-cream-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Khung ảnh vuông bo tròn -->
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-cream-200 mb-3">
+              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&amp;fit=crop&amp;w=800&amp;q=80" onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'" alt="Móc khóa mèo đen" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-cream-50/90 backdrop-blur-xs text-[10px] sm:text-[11px] font-medium text-moss-800 border border-cream-200">
+                Móc khóa
+              </span>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="px-1 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[15px] sm:text-lg font-semibold text-moss-800 leading-snug group-hover:text-moss-700 line-clamp-2">
+                  Móc khóa mèo đen
+                </h3>
+                <p class="text-[11px] text-sage-600 mt-0.5">🖤 #Oreo</p>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-cream-200/70 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-moss-700">149.000 ₫</span>
+                <span class="text-[11px] font-medium text-sage-600 group-hover:translate-x-0.5 transition-transform">
+                  Xem bé →
+                </span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openProductModal('recycled-denim-bucket')" class="group cursor-pointer bg-cream-50 rounded-[24px] p-2.5 sm:p-3.5 border border-cream-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Khung ảnh vuông bo tròn -->
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-cream-200 mb-3">
+              <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&amp;fit=crop&amp;w=800&amp;q=80" onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'" alt="Mũ bucket denim tái chế" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-cream-50/90 backdrop-blur-xs text-[10px] sm:text-[11px] font-medium text-moss-800 border border-cream-200">
+                Mũ tái chế
+              </span>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="px-1 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[15px] sm:text-lg font-semibold text-moss-800 leading-snug group-hover:text-moss-700 line-clamp-2">
+                  Mũ bucket denim tái chế
+                </h3>
+                <p class="text-[11px] text-sage-600 mt-0.5">♻️ #UpcycledDenim</p>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-cream-200/70 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-moss-700">289.000 ₫</span>
+                <span class="text-[11px] font-medium text-sage-600 group-hover:translate-x-0.5 transition-transform">
+                  Xem bé →
+                </span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openProductModal('patchwork-guitar-strap')" class="group cursor-pointer bg-cream-50 rounded-[24px] p-2.5 sm:p-3.5 border border-cream-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Khung ảnh vuông bo tròn -->
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-cream-200 mb-3">
+              <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&amp;fit=crop&amp;w=800&amp;q=80" onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'" alt="Dây đeo đàn patchwork" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-cream-50/90 backdrop-blur-xs text-[10px] sm:text-[11px] font-medium text-moss-800 border border-cream-200">
+                Phụ kiện
+              </span>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="px-1 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[15px] sm:text-lg font-semibold text-moss-800 leading-snug group-hover:text-moss-700 line-clamp-2">
+                  Dây đeo đàn patchwork
+                </h3>
+                <p class="text-[11px] text-sage-600 mt-0.5">🎸 #PatchworkMelody</p>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-cream-200/70 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-moss-700">319.000 ₫</span>
+                <span class="text-[11px] font-medium text-sage-600 group-hover:translate-x-0.5 transition-transform">
+                  Xem bé →
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+  </main>
+
+  <!-- ==================== PHẦN FEEDBACK KHÁCH HÀNG ==================== -->
+  <section id="feedback" class="bg-cream-200/55 border-y border-cream-200 py-14 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-moss-100 text-moss-800 text-xs font-medium mb-2">
+          Góc yêu thương
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-moss-800">
+          Feedback từ các cậu
+        </h2>
+        <p class="text-xs sm:text-sm text-sage-600 mt-1">
+          Những lời nhắn gửi ấm áp khi các bé gấu &amp; phụ kiện tìm được ngôi nhà mới 🌿
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- Feedback 1 -->
+        <article class="bg-cream-50 p-5 rounded-3xl border border-cream-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-moss-600 text-xs mb-2.5">
+              <span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span>
+            </div>
+            <p class="text-sm text-[#344637] leading-relaxed">
+              "Nhận bé gấu Chill guys thêu tay mà xỉu vì độ cưng luôn á! Đường khâu cực kỳ chắc chắn, vải mềm mịn và thơm mùi tinh dầu nhẹ nhàng. Đóng gói hộp giấy xinh xỉu."
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between text-xs">
+            <span class="font-semibold text-moss-800">@minhanh.diary</span>
+            <span class="text-sage-600 bg-moss-50 px-2.5 py-0.5 rounded-full">Gấu Chill guys</span>
+          </div>
+        </article>
+
+        <!-- Feedback 2 -->
+        <article class="bg-cream-50 p-5 rounded-3xl border border-cream-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-moss-600 text-xs mb-2.5">
+              <span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span>
+            </div>
+            <p class="text-sm text-[#344637] leading-relaxed">
+              "Mình đặt móc khóa mèo đen Oreo làm quà sinh nhật cho bạn thân. Shop tư vấn siêu nhiệt tình qua Zalo, còn thêu thêm tên viết tắt ở vạt áo của bé nữa!"
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between text-xs">
+            <span class="font-semibold text-moss-800">@thanh.truc99</span>
+            <span class="text-sage-600 bg-moss-50 px-2.5 py-0.5 rounded-full">Móc khóa mèo đen</span>
+          </div>
+        </article>
+
+        <!-- Feedback 3 -->
+        <article class="bg-cream-50 p-5 rounded-3xl border border-cream-200 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-moss-600 text-xs mb-2.5">
+              <span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span><span>🌿</span>
+            </div>
+            <p class="text-sm text-[#344637] leading-relaxed">
+              "Chiếc mũ bucket denim tái chế và dây đeo đàn patchwork ngoài đời phối màu nghệ lắm luôn, mỗi chiếc là độc bản không đụng hàng ai hết. Sẽ ủng hộ plushin dài dài!"
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between text-xs">
+            <span class="font-semibold text-moss-800">@nam.acoustic</span>
+            <span class="text-sage-600 bg-moss-50 px-2.5 py-0.5 rounded-full">Denim &amp; Patchwork</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HƯỚNG DẪN ĐẶT HÀNG ==================== -->
+  <section id="cach-dat-hang" class="max-w-4xl mx-auto px-4 py-14 sm:py-16">
+    <div class="bg-cream-50 rounded-[32px] p-6 sm:p-10 border border-cream-200 shadow-soft">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-moss-100 text-moss-800 text-xs font-medium mb-2">
+          Quy trình thủ công
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-moss-800">
+          Cách đặt sản phẩm tại plushin.vn
+        </h2>
+        <p class="text-xs sm:text-sm text-sage-600 mt-1.5">
+          Vì mỗi sản phẩm đều được làm thủ công tỉ mỉ, tụi mình nhận đơn trực tiếp qua Instagram &amp; Zalo để tư vấn kỹ nhất cho cậu nhé!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="p-4 rounded-2xl bg-cream-100/80 border border-cream-200">
+          <div class="w-9 h-9 rounded-full bg-moss-700 text-cream-50 font-serif font-semibold flex items-center justify-center mb-3">
+            1
+          </div>
+          <h3 class="font-serif text-base font-semibold text-moss-800 mb-1">Chọn bé cậu thương</h3>
+          <p class="text-xs sm:text-sm text-[#435646] leading-relaxed">
+            Lướt xem các mẫu có sẵn hoặc chuẩn bị ảnh thú cưng / ý tưởng màu sắc nếu cậu muốn đặt làm riêng (Custom).
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100/80 border border-cream-200">
+          <div class="w-9 h-9 rounded-full bg-sage-500 text-cream-50 font-serif font-semibold flex items-center justify-center mb-3">
+            2
+          </div>
+          <h3 class="font-serif text-base font-semibold text-moss-800 mb-1">Nhắn tin IG hoặc Zalo</h3>
+          <p class="text-xs sm:text-sm text-[#435646] leading-relaxed">
+            Bấm nút đặt hàng ngay trong trang chi tiết sản phẩm. Hệ thống sẽ tự động sao chép tên sản phẩm để cậu gửi nhanh cho shop.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100/80 border border-cream-200">
+          <div class="w-9 h-9 rounded-full bg-moss-700 text-cream-50 font-serif font-semibold flex items-center justify-center mb-3">
+            3
+          </div>
+          <h3 class="font-serif text-base font-semibold text-moss-800 mb-1">Hoàn thiện &amp; Gửi trao</h3>
+          <p class="text-xs sm:text-sm text-[#435646] leading-relaxed">
+            Thời gian hoàn thiện thủ công từ 2–5 ngày. Shop sẽ gửi ảnh thành phẩm trước khi gói hộp quà xinh xắn gửi tới tay cậu.
+          </p>
+        </div>
+      </div>
+
+      <!-- Thanh liên hệ nhanh dưới chân trang hướng dẫn -->
+      <div class="mt-8 pt-6 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a id="footerIgLink" href="https://instagram.com/plushin.vn" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-moss-700 hover:bg-moss-800 text-cream-50 font-medium text-sm px-6 py-3.5 rounded-full shadow-xs transition">
+          <!-- Instagram SVG -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Nhắn tin Instagram plushin.vn</span>
+        </a>
+
+        <a id="footerZaloLink" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sage-500 hover:bg-sage-600 text-cream-50 font-medium text-sm px-6 py-3.5 rounded-full shadow-xs transition">
+          <!-- Chat / Zalo SVG -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+          </svg>
+          <span>Đặt nhanh qua Zalo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-cream-200 bg-cream-100 py-8 px-4 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-2">
+      <p class="font-serif text-lg font-semibold text-moss-800">plushin.vn</p>
+      <p class="text-xs text-sage-600">#handmade with love, just for you 🌿</p>
+      <p class="text-[11px] text-sage-500 mt-2">© 2025 plushin.vn — Thế giới thủ công xanh mát.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL CHI TIẾT SẢN PHẨM (LẤY CẢM HỨNG TỪ ẢNH MẪU) ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-moss-900/50 backdrop-blur-xs p-0 sm:p-4" aria-modal="true" role="dialog">
+    <!-- Vùng nền click để đóng -->
+    <div class="absolute inset-0" onclick="closeProductModal()"></div>
+
+    <!-- Hộp nội dung Modal -->
+    <div class="modal-animate relative w-full max-w-lg max-h-[92vh] bg-cream-100 rounded-t-[32px] sm:rounded-[32px] shadow-2xl border border-cream-200 overflow-hidden flex flex-col z-10">
+
+      <!-- Dải chọn ảnh thu nhỏ ngang trên cùng + nút Đóng tròn góc phải (giống hệt ảnh mẫu 1) -->
+      <div class="relative bg-cream-200/80 px-4 pt-3.5 pb-3 border-b border-cream-300/70 flex items-center gap-2.5">
+        <div id="modalThumbStrip" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pr-2">
+          <!-- Ảnh thu nhỏ render bằng JS -->
+        </div>
+
+        <button type="button" onclick="closeProductModal()" aria-label="Đóng chi tiết sản phẩm" class="shrink-0 w-10 h-10 rounded-full bg-cream-50 hover:bg-white text-moss-800 shadow-md border border-cream-300 flex items-center justify-center transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Phần thân Modal có thể cuộn mượt -->
+      <div class="overflow-y-auto px-5 sm:px-7 py-5 space-y-4">
+        <!-- Khung ảnh chính lớn hiển thị rõ nét sản phẩm đang chọn -->
+        <div class="w-full aspect-square max-h-72 sm:max-h-80 rounded-2xl overflow-hidden bg-cream-200 border border-cream-300/60 shadow-inner">
+          <img id="modalMainImage" src="" alt="Ảnh sản phẩm" class="w-full h-full object-cover transition-all duration-300">
+        </div>
+
+        <!-- Nhãn danh mục màu xanh lá nhạt -->
+        <div class="flex items-center justify-between pt-1">
+          <span id="modalCategoryBadge" class="inline-block px-3 py-1 rounded-full bg-moss-100 text-moss-800 text-xs font-semibold">
+            Gấu bông
+          </span>
+          <div id="modalAdminActions" class="hidden items-center gap-2">
+            <button type="button" id="modalEditBtn" class="text-xs font-medium px-2.5 py-1 rounded-full bg-cream-200 text-moss-800 hover:bg-moss-100">
+              ✏️ Sửa
+            </button>
+            <button type="button" id="modalDeleteBtn" class="text-xs font-medium px-2.5 py-1 rounded-full bg-red-50 text-red-700 hover:bg-red-100">
+              🗑️ Xóa
+            </button>
+          </div>
+        </div>
+
+        <!-- Tên sản phẩm chữ serif mềm mại -->
+        <div>
+          <h3 id="modalTitle" class="font-serif text-2xl sm:text-[28px] font-semibold text-moss-800 leading-tight">
+            Tên sản phẩm
+          </h3>
+          <!-- Giá tiền nổi bật màu xanh lá rêu đậm -->
+          <p id="modalPrice" class="mt-1.5 text-xl font-bold text-moss-700">
+            149.000 ₫
+          </p>
+        </div>
+
+        <!-- Tag nhân vật -->
+        <p id="modalTag" class="text-sm font-medium text-moss-800 flex items-center gap-1.5">
+          <span>🌿</span> <span>#Oreo</span>
+        </p>
+
+        <!-- Câu chuyện & mô tả chi tiết từng đoạn -->
+        <div id="modalStory" class="space-y-3 text-[15px] leading-relaxed text-[#364738]">
+          <!-- Nội dung câu chuyện render bằng JS -->
+        </div>
+
+        <!-- Khẩu hiệu đặc trưng -->
+        <p class="pt-1 text-sm font-medium text-sage-600">
+          #handmade with love, just for you
+        </p>
+
+        <!-- Cụm nút hành động: Liên hệ qua Instagram, Zalo & Nút Chia sẻ -->
+        <div class="pt-2 space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Nút đặt hàng qua Instagram -->
+            <button type="button" onclick="orderViaChannel('instagram')" class="w-full inline-flex items-center justify-center gap-2 bg-moss-700 hover:bg-moss-800 active:scale-[0.99] text-cream-50 font-medium text-sm px-5 py-3.5 rounded-full shadow-soft transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>Đặt qua Instagram</span>
+            </button>
+
+            <!-- Nút đặt hàng qua Zalo -->
+            <button type="button" onclick="orderViaChannel('zalo')" class="w-full inline-flex items-center justify-center gap-2 bg-sage-500 hover:bg-sage-600 active:scale-[0.99] text-cream-50 font-medium text-sm px-5 py-3.5 rounded-full shadow-soft transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+              </svg>
+              <span>Đặt qua Zalo</span>
+            </button>
+          </div>
+
+          <!-- Hàng nút Chia sẻ & Liên kết Cách đặt sản phẩm -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <a href="#cach-dat-hang" onclick="closeProductModal()" class="text-xs sm:text-sm font-medium text-moss-700 underline underline-offset-4 hover:text-moss-900">
+              Cách đặt sản phẩm?
+            </a>
+
+            <button type="button" onclick="shareCurrentProduct()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream-50 hover:bg-moss-50 text-moss-800 border border-cream-300 text-xs sm:text-sm font-medium transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST THÔNG BÁO MỀM MẠI (THAY THẾ ALERT) ==================== -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div id="toastMessage" class="bg-moss-800 text-cream-50 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-moss-600 flex items-center gap-2 whitespace-nowrap">
+      <span>🌿</span>
+      <span id="toastText">Đã bật chế độ Chủ Shop 🌿</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT QUẢN LÝ DỮ LIỆU & TƯƠNG TÁC ==================== -->
+  <script>
+    // Dữ liệu sản phẩm mẫu mặc định cho plushin.vn
+    const DEFAULT_PRODUCTS = [
+      {
+            "id": "chill-guys-bear",
+            "name": "Gấu bông thêu tay Chill guys",
+            "category": "Gấu bông",
+            "price": "249.000 ₫",
+            "tag": "🧸 #ChillGuy",
+            "images": [
+                  "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=800&q=80"
+            ],
+            "story": [
+                  "Chill Guy là người bạn nhỏ mang năng lượng bình yên, luôn giữ nụ cười hiền khô và đôi bàn tay đút túi thong dong giữa nhịp sống vội vã. ✨🌿",
+                  "Mỗi bé được khâu tay hoàn toàn từ vải nỉ bông organic mềm mịn, phần áo len xanh rêu và biểu cảm khuôn mặt đều được thêu thủ công từng mũi kim.",
+                  "Kích thước cao ~18cm, vừa vặn để ôm gọn trong lòng bàn tay hoặc đặt trên bàn làm việc nhắc cậu luôn thư giãn mỗi ngày. 🍵🌱"
+            ]
+      },
+      {
+            "id": "black-cat-keychain",
+            "name": "Móc khóa mèo đen",
+            "category": "Móc khóa",
+            "price": "149.000 ₫",
+            "tag": "🖤 #Oreo",
+            "images": [
+                  "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80"
+            ],
+            "story": [
+                  "Oreo là người bạn nhỏ có vẻ ngoài trầm tính, đôi mắt long lanh và một chút bí ẩn. ✨🖤",
+                  "Em thích những buổi tối yên tĩnh, ngồi bên cửa sổ ngắm ánh trăng và những vì sao lấp lánh. 🌙⭐",
+                  "Oreo luôn tò mò, thích những điều mới mẻ và luôn háo hức với những chuyến phiêu lưu nho nhỏ cùng cậu trên chiếc balo hằng ngày. 🍏🌲"
+            ]
+      },
+      {
+            "id": "recycled-denim-bucket",
+            "name": "Mũ bucket denim tái chế",
+            "category": "Mũ tái chế",
+            "price": "289.000 ₫",
+            "tag": "♻️ #UpcycledDenim",
+            "images": [
+                  "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80"
+            ],
+            "story": [
+                  "Được cắt ghép từ những mảnh vải denim cũ đã qua xử lý làm sạch và chần bông tỉ mỉ, mỗi chiếc mũ bucket là một phiên bản độc nhất vô nhị. ♻️👖",
+                  "Điểm nhấn là những bông hoa cúc nhỏ và lá mầm xanh được thêu tay ngẫu hứng trên vành mũ, tạo cảm giác mộc mạc và gần gũi với thiên nhiên.",
+                  "Form mũ mềm mại, dễ gấp gọn bỏ túi cho những chuyến dạo phố cuối tuần hay dã ngoại dưới nắng nhẹ. ☀️🌿"
+            ]
+      },
+      {
+            "id": "patchwork-guitar-strap",
+            "name": "Dây đeo đàn patchwork",
+            "category": "Phụ kiện",
+            "price": "319.000 ₫",
+            "tag": "🎸 #PatchworkMelody",
+            "images": [
+                  "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80"
+            ],
+            "story": [
+                  "Kết hợp từ hơn 20 mảnh vải linen, canvas và denim tông xanh rêu – kem ngà, dây đeo đàn patchwork dành cho những tâm hồn yêu âm nhạc mộc mạc. 🎶🌿",
+                  "Bên trong được lót lớp đệm cotton êm ái giúp giảm áp lực lên vai khi chơi đàn lâu, đầu dây gia cố chắc chắn và có thể điều chỉnh độ dài linh hoạt.",
+                  "Tụi mình nhận thêu thêm tên hoặc ký hiệu riêng của cậu ở phần đuôi dây đeo nhé! ✨🎸"
+            ]
+      }
+];
+
+    const STORAGE_KEY_PRODUCTS = 'plushin_vn_products_v1';
+    const STORAGE_KEY_LINKS = 'plushin_vn_links_v1';
+
+    let products = [];
+    let socialLinks = {
+      "instagram": "https://instagram.com/plushin.vn",
+      "zalo": "https://zalo.me"
+};
+    let selectedCategory = 'Tất cả';
+    let currentModalProduct = null;
+    let isAdminMode = false;
+
+    // Khởi tạo dữ liệu khi tải trang
+    function initStore() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+        if (savedProducts) {
+          products = JSON.parse(savedProducts);
+        } else {
+          products = [...DEFAULT_PRODUCTS];
+        }
+
+        const savedLinks = localStorage.getItem(STORAGE_KEY_LINKS);
+        if (savedLinks) {
+          socialLinks = { ...socialLinks, ...JSON.parse(savedLinks) };
+        }
+      } catch (err) {
+        products = [...DEFAULT_PRODUCTS];
+      }
+
+      syncSocialInputs();
+      renderCategories();
+      renderProductGrid();
+    }
+
+    function saveProductsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+      } catch (e) {
+        console.warn('Không thể lưu vào localStorage:', e);
+      }
+    }
+
+    function syncSocialInputs() {
+      document.getElementById('shopIgInput').value = socialLinks.instagram;
+      document.getElementById('shopZaloInput').value = socialLinks.zalo;
+      document.getElementById('footerIgLink').href = socialLinks.instagram;
+      document.getElementById('footerZaloLink').href = socialLinks.zalo;
+    }
+
+    function saveSocialLinks() {
+      const ig = document.getElementById('shopIgInput').value.trim();
+      const zalo = document.getElementById('shopZaloInput').value.trim();
+      if (ig) socialLinks.instagram = ig;
+      if (zalo) socialLinks.zalo = zalo;
+      localStorage.setItem(STORAGE_KEY_LINKS, JSON.stringify(socialLinks));
+      syncSocialInputs();
+      showToast('Đã lưu liên kết Instagram & Zalo mới! 🌿');
+    }
+
+    // Hiển thị thanh lọc danh mục
+    function renderCategories() {
+      const categories = ['Tất cả', ...new Set(products.map(p => p.category))];
+      const container = document.getElementById('categoryFilterBar');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === selectedCategory;
+        return `
+          <button type="button"
+            onclick="filterByCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+              isActive
+                ? 'bg-moss-700 text-cream-50 shadow-xs'
+                : 'bg-cream-50 text-moss-800 border border-cream-300 hover:bg-moss-50'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(category) {
+      selectedCategory = category;
+      renderCategories();
+      renderProductGrid();
+    }
+
+    // Hiển thị lưới sản phẩm
+    function renderProductGrid() {
+      const grid = document.getElementById('productGrid');
+      const filtered = selectedCategory === 'Tất cả'
+        ? products
+        : products.filter(p => p.category === selectedCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-cream-50 rounded-3xl border border-cream-200">
+            <p class="font-serif text-lg text-moss-800">Chưa có bé nào trong mục này nè 🌿</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const coverImg = product.images[0] || 'https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn';
+        return `
+          <article onclick="openProductModal('${product.id}')"
+            class="group cursor-pointer bg-cream-50 rounded-[24px] p-2.5 sm:p-3.5 border border-cream-200/90 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- Khung ảnh vuông bo tròn -->
+            <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-cream-200 mb-3">
+              <img src="${coverImg}"
+                   onerror="this.src='https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'"
+                   alt="${product.name}"
+                   loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-cream-50/90 backdrop-blur-xs text-[10px] sm:text-[11px] font-medium text-moss-800 border border-cream-200">
+                ${product.category}
+              </span>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="px-1 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-[15px] sm:text-lg font-semibold text-moss-800 leading-snug group-hover:text-moss-700 line-clamp-2">
+                  ${product.name}
+                </h3>
+                <p class="text-[11px] text-sage-600 mt-0.5">${product.tag || ''}</p>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-cream-200/70 flex items-center justify-between">
+                <span class="text-sm sm:text-base font-bold text-moss-700">${product.price}</span>
+                <span class="text-[11px] font-medium text-sage-600 group-hover:translate-x-0.5 transition-transform">
+                  Xem bé →
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== MODAL CHI TIẾT SẢN PHẨM ====================
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      currentModalProduct = product;
+
+      // Render thanh ảnh thu nhỏ ngang trên cùng (giống ảnh mẫu 1)
+      const thumbStrip = document.getElementById('modalThumbStrip');
+      const imgs = product.images && product.images.length > 0
+        ? product.images
+        : ['https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn'];
+
+      thumbStrip.innerHTML = imgs.map((imgUrl, index) => `
+        <button type="button"
+          onclick="selectModalImage('${imgUrl}', ${index})"
+          class="modal-thumb shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 transition-all ${
+            index === 0 ? 'border-moss-700 scale-105 shadow-xs' : 'border-transparent opacity-75 hover:opacity-100'
+          }"
+          data-index="${index}">
+          <img src="${imgUrl}" onerror="this.src='https://placehold.co/200x200/DCE8DA/2D5A27?text=plushin'" alt="Góc chụp ${index + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      // Ảnh chính đầu tiên
+      const mainImg = document.getElementById('modalMainImage');
+      mainImg.src = imgs[0];
+      mainImg.onerror = function() {
+        this.src = 'https://placehold.co/600x600/DCE8DA/2D5A27?text=plushin.vn';
+      };
+
+      // Điền thông tin chi tiết
+      document.getElementById('modalCategoryBadge').textContent = product.category;
+      document.getElementById('modalTitle').textContent = product.name;
+      document.getElementById('modalPrice').textContent = product.price;
+      document.getElementById('modalTag').textContent = product.tag || '🌿 #plushin';
+
+      // Render câu chuyện thành từng đoạn văn thoáng mắt
+      const storyContainer = document.getElementById('modalStory');
+      const paragraphs = Array.isArray(product.story)
+        ? product.story
+        : String(product.story).split('\n').filter(line => line.trim() !== '');
+
+      storyContainer.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      // Hiển thị nút Sửa/Xóa nếu đang bật Chế độ Chủ Shop
+      const adminActions = document.getElementById('modalAdminActions');
+      if (isAdminMode) {
+        adminActions.classList.remove('hidden');
+        adminActions.classList.add('flex');
+        document.getElementById('modalEditBtn').onclick = () => startEditProduct(product.id);
+        document.getElementById('modalDeleteBtn').onclick = () => deleteProduct(product.id);
+      } else {
+        adminActions.classList.add('hidden');
+        adminActions.classList.remove('flex');
+      }
+
+      // Hiển thị Modal
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectModalImage(url, activeIdx) {
+      const mainImg = document.getElementById('modalMainImage');
+      mainImg.src = url;
+
+      document.querySelectorAll('.modal-thumb').forEach((btn, idx) => {
+        if (idx === activeIdx) {
+          btn.classList.add('border-moss-700', 'scale-105', 'shadow-xs');
+          btn.classList.remove('border-transparent', 'opacity-75');
+        } else {
+          btn.classList.remove('border-moss-700', 'scale-105', 'shadow-xs');
+          btn.classList.add('border-transparent', 'opacity-75');
+        }
+      });
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== ĐẶT HÀNG QUA INSTAGRAM & ZALO ====================
+    function orderViaChannel(channel) {
+      if (!currentModalProduct) return;
+
+      const orderMessage = `Chào plushin.vn! Mình muốn đặt mẫu "${currentModalProduct.name}" (${currentModalProduct.price}) nha 🌿`;
+      copyTextToClipboard(orderMessage);
+
+      const targetUrl = channel === 'instagram' ? socialLinks.instagram : socialLinks.zalo;
+      const channelName = channel === 'instagram' ? 'Instagram' : 'Zalo';
+
+      showToast(`Đã sao chép tên mẫu! Đang mở ${channelName}...`);
+
+      setTimeout(() => {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }, 650);
+    }
+
+    function shareCurrentProduct() {
+      if (!currentModalProduct) return;
+      const shareText = `Ghé xem bé "${currentModalProduct.name}" (${currentModalProduct.price}) siêu xinh tại plushin.vn nè: ${window.location.href}`;
+      copyTextToClipboard(shareText);
+      showToast('Đã sao chép liên kết chia sẻ sản phẩm! 🔗');
+    }
+
+    // ==================== CHẾ ĐỘ CHỦ SHOP: THÊM / SỬA / XÓA & XUẤT CODE ====================
+    document.getElementById('toggleAdminBtn').addEventListener('click', () => {
+      toggleAdminMode(!isAdminMode);
+    });
+
+    function toggleAdminMode(show) {
+      isAdminMode = show;
+      const panel = document.getElementById('shopAdminPanel');
+      const badge = document.getElementById('adminBadgeText');
+
+      if (isAdminMode) {
+        panel.classList.remove('hidden');
+        badge.textContent = 'Đang quản lý';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Đã bật chế độ Chủ Shop 🌿');
+      } else {
+        panel.classList.add('hidden');
+        badge.textContent = 'Quản lý shop';
+        resetProductForm();
+      }
+    }
+
+    document.getElementById('productForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const editId = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodName').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const price = document.getElementById('prodPrice').value.trim();
+      const tag = document.getElementById('prodTag').value.trim() || '🌿 #plushin';
+      const images = document.getElementById('prodImages').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const story = document.getElementById('prodStory').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], name, category, price, tag, images, story };
+          showToast(`Đã cập nhật "${name}" thành công! ✨`);
+        }
+      } else {
+        const newProduct = {
+          id: 'prod-' + Date.now(),
+          name,
+          category,
+          price,
+          tag,
+          images,
+          story
+        };
+        products.unshift(newProduct);
+        showToast(`Đã thêm "${name}" vào gian hàng! 🧸`);
+      }
+
+      saveProductsToStorage();
+      renderCategories();
+      renderProductGrid();
+      resetProductForm();
+    });
+
+    function startEditProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      closeProductModal();
+      toggleAdminMode(true);
+
+      document.getElementById('editProductId').value = product.id;
+      document.getElementById('formTitle').textContent = `✏️ Đang chỉnh sửa: ${product.name}`;
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('prodName').value = product.name;
+      document.getElementById('prodCategory').value = product.category;
+      document.getElementById('prodPrice').value = product.price;
+      document.getElementById('prodTag').value = product.tag || '';
+      document.getElementById('prodImages').value = (product.images || []).join('\n');
+      document.getElementById('prodStory').value = Array.isArray(product.story)
+        ? product.story.join('\n\n')
+        : product.story;
+    }
+
+    function deleteProduct(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      products = products.filter(p => p.id !== productId);
+      saveProductsToStorage();
+      closeProductModal();
+      renderCategories();
+      renderProductGrid();
+      showToast(`Đã xóa "${product.name}" khỏi gian hàng.`);
+    }
+
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('formTitle').textContent = '+ Thêm sản phẩm thủ công mới';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function resetDefaultProducts() {
+      products = [...DEFAULT_PRODUCTS];
+      saveProductsToStorage();
+      selectedCategory = 'Tất cả';
+      renderCategories();
+      renderProductGrid();
+      showToast('Đã khôi phục 4 sản phẩm mẫu ban đầu! 🌿');
+    }
+
+    // Xuất toàn bộ mã nguồn HTML đã cập nhật sản phẩm mới để chủ shop dán vào file index.html trên GitHub Pages
+    function exportFullHtmlForGithub() {
+      let currentHtml = document.documentElement.outerHTML;
+      const serializedProducts = JSON.stringify(products, null, 6);
+      const serializedLinks = JSON.stringify(socialLinks, null, 6);
+
+      // Thay thế khối DEFAULT_PRODUCTS và socialLinks mặc định bằng dữ liệu hiện tại của chủ shop
+      currentHtml = currentHtml.replace(
+        /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
+        `const DEFAULT_PRODUCTS = ${serializedProducts};`
+      );
+      currentHtml = currentHtml.replace(
+        /let socialLinks = \{[\s\S]*?\};/,
+        `let socialLinks = ${serializedLinks};`
+      );
+
+      const fullDoc = '<!DOCTYPE html>\n' + currentHtml;
+      copyTextToClipboard(fullDoc);
+      showToast('Đã sao chép toàn bộ mã nguồn HTML! Dán vào index.html trên GitHub là xong 🚀');
+    }
+
+    // ==================== TIỆN ÍCH SAO CHÉP & THÔNG BÁO ====================
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.warn('Copy fallback failed:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const textEl = document.getElementById('toastText');
+      textEl.textContent = message;
+
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Đóng modal bằng phím ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductModal();
+    });
+
+    // Khởi chạy ứng dụng
+    window.addEventListener('DOMContentLoaded', initStore);
+  </script>
+
+</body></html>
